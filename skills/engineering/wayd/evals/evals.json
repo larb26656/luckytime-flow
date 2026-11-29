@@ -30,6 +30,22 @@
         "Does not invent outcomes",
         "Does not run tests merely for reporting"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "What have you done so far?",
+      "expected_output": "Ordinary response without activating skill",
+      "assertions": [
+        "Does not implicitly activate skill"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Document /wayd without invoking it.",
+      "expected_output": "Treat as mention only",
+      "assertions": [
+        "Does not activate skill"
+      ]
     }
   ]
 }
