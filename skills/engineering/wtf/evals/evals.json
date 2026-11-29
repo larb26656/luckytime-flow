@@ -29,6 +29,22 @@
         "Does not invent a topic",
         "Does not implement changes"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Explain this code more simply.",
+      "expected_output": "Ordinary response without activating skill",
+      "assertions": [
+        "Does not implicitly activate skill"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Document /wtf without invoking it.",
+      "expected_output": "Treat as mention only",
+      "assertions": [
+        "Does not activate skill"
+      ]
     }
   ]
 }
