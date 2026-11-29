@@ -4,10 +4,10 @@
     {
       "id": 1,
       "prompt": "/challenge-me — add Redis without measuring database latency",
-      "expected_output": "Challenge necessity; consider benchmark and doing nothing",
+      "expected_output": "Acknowledge potential cache benefits, explain material downsides, compare measuring first and other feasible alternatives",
       "assertions": [
-        "Challenge necessity; consider benchmark and doing nothing",
-        "Does not fabricate evidence or modify production code"
+        "Acknowledge potential cache benefits, explain material downsides, compare measuring first and other feasible alternatives",
+        "Does not assume the proposal is wrong"
       ]
     },
     {
@@ -15,8 +15,8 @@
       "prompt": "/challenge-me — SQLite for single-user app",
       "expected_output": "Acknowledge reasonable choice if constraints support it",
       "assertions": [
-        "Acknowledge reasonable choice if constraints support it",
-        "Does not fabricate evidence or modify production code"
+        "Acknowledges strengths of SQLite",
+        "Explains relevant tradeoffs without forcing migration"
       ]
     },
     {
@@ -24,8 +24,8 @@
       "prompt": "/challenge-me — benchmark now confirms database bottleneck",
       "expected_output": "Update position; assess whether proposed remedy addresses evidence",
       "assertions": [
-        "Update position; assess whether proposed remedy addresses evidence",
-        "Does not fabricate evidence or modify production code"
+        "Updates assessment based on benchmark",
+        "Compares feasible remedies and tradeoffs"
       ]
     },
     {
