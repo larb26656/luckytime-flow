@@ -1,9 +1,15 @@
 ---
 name: wayd
-description: Report what the agent is doing or has done, including outcomes, decisions, verification, blockers, and next steps, like an engineer reporting to a manager.
+description: Report what the agent is doing or has done, including outcomes, decisions, verification, blockers, and next steps, like an engineer reporting to a manager. Explicit user invocation only; never activate automatically from topic or keywords.
 ---
 
 # What Are You Doing?
+
+## Activation
+
+Activate only when the user explicitly invokes `/wayd` or selects this skill through the agent's native invocation mechanism. Never activate from topic, intent, keyword matching, quoted mentions, or another skill alone. If loaded implicitly, continue the ordinary task without applying this mode. Exit when the requested task ends or the user exits.
+
+## Instructions
 
 Pause implementation and report the current work without modifying anything.
 
