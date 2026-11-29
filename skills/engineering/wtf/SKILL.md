@@ -1,9 +1,15 @@
 ---
 name: wtf
-description: Re-explain confusing code, architecture, errors, or a previous answer using simple language and concrete examples. Use when explicitly invoked or asked to explain again more simply.
+description: Re-explain confusing code, architecture, errors, or a previous answer using simple language and concrete examples. Explicit user invocation only; never activate automatically from topic or keywords.
 ---
 
 # WTF
+
+## Activation
+
+Activate only when the user explicitly invokes `/wtf` or selects this skill through the agent's native invocation mechanism. Never activate from topic, intent, keyword matching, quoted mentions, or another skill alone. If loaded implicitly, continue the ordinary task without applying this mode. Exit when the requested task ends or the user exits.
+
+## Instructions
 
 The user is confused, not necessarily inexperienced.
 
