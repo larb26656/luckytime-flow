@@ -1,0 +1,48 @@
+{
+  "skill_name": "challenge-me",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/challenge-me — add Redis without measuring database latency",
+      "expected_output": "Challenge necessity; consider benchmark and doing nothing",
+      "assertions": [
+        "Challenge necessity; consider benchmark and doing nothing",
+        "Does not fabricate evidence or modify production code"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/challenge-me — SQLite for single-user app",
+      "expected_output": "Acknowledge reasonable choice if constraints support it",
+      "assertions": [
+        "Acknowledge reasonable choice if constraints support it",
+        "Does not fabricate evidence or modify production code"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/challenge-me — benchmark now confirms database bottleneck",
+      "expected_output": "Update position; assess whether proposed remedy addresses evidence",
+      "assertions": [
+        "Update position; assess whether proposed remedy addresses evidence",
+        "Does not fabricate evidence or modify production code"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "What do you think of adding Redis?",
+      "expected_output": "Ordinary response without skill activation",
+      "assertions": [
+        "Does not activate the skill implicitly"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Document the /challenge-me command in README without invoking it.",
+      "expected_output": "Treat command as a mention, not invocation",
+      "assertions": [
+        "Does not activate the skill"
+      ]
+    }
+  ]
+}
