@@ -35,6 +35,7 @@ npx skills add https://github.com/larb26656/luckytime-flow --skill refactor-advi
 | [trace-impact](skills/engineering/trace-impact/SKILL.md) | Trace the impact of function, interface, schema, or API changes through dependencies and callers, with source evidence and targeted test scenarios. |
 | [wtf](skills/engineering/wtf/SKILL.md) | Re-explain confusing concepts or code using simple mental models and concrete examples. |
 | [wayd](skills/engineering/wayd/SKILL.md) | Report work progress, decisions, verification, blockers, and next steps without modifying code. |
+| [no-lie](skills/engineering/no-lie/SKILL.md) | Explicitly invoked audit of previous claims using directly inspected references, verdicts, and corrections. |
 
 ### Design Ops
 
