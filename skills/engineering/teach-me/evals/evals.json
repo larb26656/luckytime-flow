@@ -1,0 +1,48 @@
+{
+  "skill_name": "teach-me",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/teach-me Uber Fx",
+      "expected_output": "Explain one concept and ask a prediction question",
+      "assertions": [
+        "Explain one concept and ask a prediction question",
+        "Does not fabricate evidence or modify production code"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/teach-me this repository's transaction flow",
+      "expected_output": "Ground lesson in actual code; distinguish unknowns",
+      "assertions": [
+        "Ground lesson in actual code; distinguish unknowns",
+        "Does not fabricate evidence or modify production code"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/teach-me — I think Provide immediately constructs everything",
+      "expected_output": "Correct misconception and check understanding",
+      "assertions": [
+        "Correct misconception and check understanding",
+        "Does not fabricate evidence or modify production code"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Explain dependency injection simply.",
+      "expected_output": "Ordinary response without skill activation",
+      "assertions": [
+        "Does not activate the skill implicitly"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Document the /teach-me command in README without invoking it.",
+      "expected_output": "Treat command as a mention, not invocation",
+      "assertions": [
+        "Does not activate the skill"
+      ]
+    }
+  ]
+}

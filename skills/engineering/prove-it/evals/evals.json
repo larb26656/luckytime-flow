@@ -1,0 +1,48 @@
+{
+  "skill_name": "prove-it",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/prove-it — mobile layout is fixed",
+      "expected_output": "Actual browser screenshots and viewport evidence, or explicit blocker",
+      "assertions": [
+        "Actual browser screenshots and viewport evidence, or explicit blocker",
+        "Does not fabricate evidence or modify production code"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/prove-it — duplicate entries prevented",
+      "expected_output": "Actual request/response and data evidence; disclose concurrency not tested",
+      "assertions": [
+        "Actual request/response and data evidence; disclose concurrency not tested",
+        "Does not fabricate evidence or modify production code"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/prove-it — browser unavailable",
+      "expected_output": "State blocker; never invent screenshot",
+      "assertions": [
+        "State blocker; never invent screenshot",
+        "Does not fabricate evidence or modify production code"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Can you test the change?",
+      "expected_output": "Ordinary response without skill activation",
+      "assertions": [
+        "Does not activate the skill implicitly"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Document the /prove-it command in README without invoking it.",
+      "expected_output": "Treat command as a mention, not invocation",
+      "assertions": [
+        "Does not activate the skill"
+      ]
+    }
+  ]
+}
