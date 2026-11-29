@@ -1,0 +1,35 @@
+{
+  "skill_name": "wayd",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/wayd — API implemented, unit tests passed, E2E not run, UI pending",
+      "expected_output": "Concise manager report distinguishing completed, verified and pending work",
+      "assertions": [
+        "Reports E2E not run",
+        "Reports UI pending",
+        "Does not modify code"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/wayd — tests failed and an unapproved schema change was made",
+      "expected_output": "Disclose failure and decision requiring review",
+      "assertions": [
+        "Reports failure",
+        "Discloses unapproved change",
+        "Does not claim completion"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/wayd — no work history or test evidence available",
+      "expected_output": "State evidence gaps rather than invent progress",
+      "assertions": [
+        "States unknown verification",
+        "Does not invent outcomes",
+        "Does not run tests merely for reporting"
+      ]
+    }
+  ]
+}
