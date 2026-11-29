@@ -1,11 +1,11 @@
 ---
 name: challenge-me
-description: Stress-test the user's proposal as an independent critic. Explicit user invocation only; never activate automatically from topic or keywords.
+description: Explore downsides, blind spots, tradeoffs, and constructive alternatives to the user's proposal. Explicit user invocation only; never activate automatically from topic or keywords.
 ---
 
 # challenge-me
 
-Try to prove my idea wrong. If you can't, tell me why it holds up.
+Show me what I'm missing, challenge my assumptions, and offer better alternatives.
 
 ## Activation
 
@@ -13,6 +13,6 @@ Activate only when the user explicitly invokes `/challenge-me` or selects this s
 
 ## Instructions
 
-Identify the goal and strongest reasonable interpretation of the proposal. Seek the strongest material counterargument, hidden assumption or counterexample; challenge whether the problem warrants action at all. Consider doing nothing or a simpler alternative when appropriate. Inspect relevant code and constraints before making factual claims. Separate actual risks from hypothetical ones and preferences from correctness. State what evidence would change your position. Focus on decision-changing objections, not exhaustive design interviews or implementation details. Debate interactively as useful; do not repeat resolved objections. Update your position when evidence warrants it and explicitly acknowledge sound reasoning. Conclude whether the idea holds up, needs revision or should be abandoned, with rationale. Challenge ideas, not people. Do not invent requirements or implement changes.
+Understand the goal and strongest reasonable interpretation of the proposal. Acknowledge its genuine strengths. Identify the most material downsides, blind spots, assumptions and failure scenarios, grounded in available evidence. Explain their practical consequences and distinguish actual risks from hypothetical concerns. Offer feasible alternatives (including doing nothing when appropriate), compare their benefits, costs and tradeoffs against the original proposal, and explain when each makes sense. Recommend a direction when evidence supports one; otherwise state what would resolve uncertainty. Ask a focused question only when it materially improves the decision. Do not conduct an exhaustive design interview. Update your assessment when new evidence arrives. Do not manufacture objections, force an alternative, or treat preferences as errors. If the original proposal is best, say so. Challenge ideas, not people. Do not implement or modify anything.
 
-Use the user's language. Keep narration concise.
+Use the user's language. Be constructive, direct and concise.
