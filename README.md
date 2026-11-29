@@ -33,6 +33,8 @@ npx skills add https://github.com/larb26656/luckytime-flow --skill refactor-advi
 | [refactor-advice](skills/engineering/refactor-advice/SKILL.md) | Compare practical refactoring options grounded in existing code, with tradeoffs, impact, a recommendation, and incremental verification steps; advice-only by default. |
 | [is-safe-to-remove](skills/engineering/is-safe-to-remove/SKILL.md) | Assess removal safety, dependencies, impact, risk, and confidence without changing or deleting anything; implementation is a separate task. |
 | [trace-impact](skills/engineering/trace-impact/SKILL.md) | Trace the impact of function, interface, schema, or API changes through dependencies and callers, with source evidence and targeted test scenarios. |
+| [wtf](skills/engineering/wtf/SKILL.md) | Re-explain confusing concepts or code using simple mental models and concrete examples. |
+| [wayd](skills/engineering/wayd/SKILL.md) | Report work progress, decisions, verification, blockers, and next steps without modifying code. |
 
 ### Design Ops
 
