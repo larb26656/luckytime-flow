@@ -35,6 +35,11 @@ npx skills add https://github.com/larb26656/luckytime-flow --skill refactor-advi
 | [trace-impact](skills/engineering/trace-impact/SKILL.md) | Trace the impact of function, interface, schema, or API changes through dependencies and callers, with source evidence and targeted test scenarios. |
 | [wtf](skills/engineering/wtf/SKILL.md) | Re-explain confusing concepts or code using simple mental models and concrete examples. |
 | [wayd](skills/engineering/wayd/SKILL.md) | Report work progress, decisions, verification, blockers, and next steps without modifying code. |
+| [prove-it](skills/engineering/prove-it/SKILL.md) | Demonstrate completed work with fresh, reproducible evidence. |
+| [teach-me](skills/engineering/teach-me/SKILL.md) | Teach technical concepts interactively. |
+| [challenge-me](skills/engineering/challenge-me/SKILL.md) | Explore downsides, blind spots, tradeoffs and constructive alternatives. |
+
+The interaction skills `wtf`, `wayd`, `prove-it`, `teach-me`, and `challenge-me` require explicit user invocation (slash command or native skill selection). Topic or keyword matching alone must not activate them. This is an instruction-level convention; runtime enforcement depends on the agent.
 
 ### Design Ops
 
