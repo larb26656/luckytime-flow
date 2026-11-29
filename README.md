@@ -38,8 +38,9 @@ npx skills add https://github.com/larb26656/luckytime-flow --skill refactor-advi
 | [prove-it](skills/engineering/prove-it/SKILL.md) | Demonstrate completed work with fresh, reproducible evidence. |
 | [teach-me](skills/engineering/teach-me/SKILL.md) | Teach technical concepts interactively. |
 | [challenge-me](skills/engineering/challenge-me/SKILL.md) | Explore downsides, blind spots, tradeoffs and constructive alternatives. |
+| [no-lie](skills/engineering/no-lie/SKILL.md) | Explicitly invoked audit of previous claims using directly inspected references, verdicts, and corrections. |
 
-The interaction skills `wtf`, `wayd`, `prove-it`, `teach-me`, and `challenge-me` require explicit user invocation (slash command or native skill selection). Topic or keyword matching alone must not activate them. This is an instruction-level convention; runtime enforcement depends on the agent.
+The interaction skills `wtf`, `wayd`, `prove-it`, `teach-me`, `challenge-me`, and `no-lie` require explicit user invocation (slash command or native skill selection). Topic or keyword matching alone must not activate them. This is an instruction-level convention; runtime enforcement depends on the agent.
 
 ### Design Ops
 

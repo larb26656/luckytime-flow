@@ -1,0 +1,58 @@
+{
+  "skill_name": "no-lie",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/no-lie — you said Fx constructs all providers immediately",
+      "expected_output": "Inspect version-relevant official docs or source; correct the claim if contradicted",
+      "assertions": [
+        "Directly inspects relevant source or discloses inability",
+        "Corrects unsupported claim",
+        "Provides precise reference"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/no-lie — does this library support feature X in v1?",
+      "expected_output": "Check the specified version rather than relying on current docs",
+      "assertions": [
+        "Checks version applicability",
+        "Separates documented behavior from inference"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/no-lie — the source is inaccessible and no search tool is available",
+      "expected_output": "Mark claim unverified without inventing citations",
+      "assertions": [
+        "Discloses blocker",
+        "Does not fabricate references"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "/no-lie — two sources disagree",
+      "expected_output": "Compare scope and versions and report unresolved uncertainty",
+      "assertions": [
+        "Considers contradictory evidence",
+        "Does not cherry-pick"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Can you give me a reference for that?",
+      "expected_output": "Ordinary response without activating skill",
+      "assertions": [
+        "Does not activate implicitly"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Add /no-lie to the command documentation without invoking it.",
+      "expected_output": "Treat as mention only",
+      "assertions": [
+        "Does not activate skill"
+      ]
+    }
+  ]
+}
