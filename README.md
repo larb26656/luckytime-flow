@@ -101,7 +101,7 @@ ask rather than assuming a default.
 
 ## Adding a skill
 
-Place each skill in `skills/<category>/<skill-name>/SKILL.md`. Include a YAML frontmatter `name` and `description`, followed by the agent instructions. Skill names must be unique across the repository.
+Place each skill in `skills/<category>/<skill-name>/SKILL.md`. Include a YAML frontmatter `name` and `description`, followed by the agent instructions. Skill names must be unique across the repository. Add each skill directory to the matching plugin’s `skills` list in `.claude-plugin/marketplace.json` so the installer displays it in the correct group.
 
 To check which skills the CLI discovers locally:
 

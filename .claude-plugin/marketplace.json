@@ -1,0 +1,62 @@
+{
+  "name": "luckytime-flow",
+  "owner": {
+    "name": "luckytime-flow"
+  },
+  "plugins": [
+    {
+      "name": "engineering",
+      "source": "./",
+      "description": "engineering skills from luckytime-flow.",
+      "skills": [
+        "./skills/engineering/challenge-me",
+        "./skills/engineering/design-preview",
+        "./skills/engineering/is-safe-to-remove",
+        "./skills/engineering/no-lie",
+        "./skills/engineering/prove-it",
+        "./skills/engineering/refactor-advice",
+        "./skills/engineering/teach-me",
+        "./skills/engineering/trace-impact",
+        "./skills/engineering/wayd",
+        "./skills/engineering/wtf"
+      ]
+    },
+    {
+      "name": "design-ops",
+      "source": "./",
+      "description": "design-ops skills from luckytime-flow.",
+      "skills": [
+        "./skills/design-ops/extract-element"
+      ]
+    },
+    {
+      "name": "database",
+      "source": "./",
+      "description": "database skills from luckytime-flow.",
+      "skills": [
+        "./skills/database/database-migration-planning",
+        "./skills/database/gen-query"
+      ]
+    },
+    {
+      "name": "git",
+      "source": "./",
+      "description": "git skills from luckytime-flow.",
+      "skills": [
+        "./skills/git/push",
+        "./skills/git/squash-and-cleanup"
+      ]
+    },
+    {
+      "name": "argo-cd",
+      "source": "./",
+      "description": "argo-cd skills from luckytime-flow.",
+      "skills": [
+        "./skills/argo-cd/create-application",
+        "./skills/argo-cd/create-helm-application",
+        "./skills/argo-cd/expose-application",
+        "./skills/argo-cd/secret-readme"
+      ]
+    }
+  ]
+}
