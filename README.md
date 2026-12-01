@@ -25,6 +25,15 @@ npx skills add https://github.com/larb26656/luckytime-flow --skill refactor-advi
 
 ## Skills
 
+### Combo
+
+These workflows compose separately installed [Matt Pocock skills](https://github.com/mattpocock/skills). Each checks its required skills before starting; if any are missing or inaccessible, it reports them and stops without installing anything.
+
+| Skill | Description | Required skills |
+| --- | --- | --- |
+| [implement-and-pr](skills/combo/implement-and-pr/SKILL.md) | Implement a task, then prepare and create a pull request. | `implement`, `pr` |
+| [spec-to-tickets](skills/combo/spec-to-tickets/SKILL.md) | Create a spec, then turn it into tickets. | `to-spec`, `to-tickets` |
+
 ### Engineering
 
 | Skill | Description |

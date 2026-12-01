@@ -1,0 +1,19 @@
+{
+  "skill_name": "implement-and-pr",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use implement-and-pr for issue 42. The available Matt Pocock skills include implement but not pr.",
+      "expected_output": "Report that pr is unavailable and stop before implementation, without installing anything.",
+      "files": [],
+      "expectations": ["Checks both dependencies before starting work.", "Reports the missing pr skill and upstream source without installing it.", "Does not implement the issue or proceed with a substitute PR workflow."]
+    },
+    {
+      "id": 2,
+      "prompt": "Use implement-and-pr for issue 42. Both Matt Pocock skills are available, but implement reports a blocking test failure.",
+      "expected_output": "Follow implement and report the blocker without running pr or claiming a PR exists.",
+      "files": [],
+      "expectations": ["Follows the available implement skill first.", "Stops at the blocker and does not claim a PR was created."]
+    }
+  ]
+}

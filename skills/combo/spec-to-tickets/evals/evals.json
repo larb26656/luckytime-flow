@@ -1,0 +1,19 @@
+{
+  "skill_name": "spec-to-tickets",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use spec-to-tickets for a booking feature. Neither Matt Pocock skill is installed.",
+      "expected_output": "Report both missing skills and stop before creating a spec or tickets, without installing anything.",
+      "files": [],
+      "expectations": ["Checks and reports both missing dependencies before starting work.", "Does not install skills or create a spec or tickets."]
+    },
+    {
+      "id": 2,
+      "prompt": "Use spec-to-tickets for a booking feature. Both Matt Pocock skills are available and to-spec completes successfully.",
+      "expected_output": "Follow to-spec, pass its result to to-tickets, and report the actual spec and ticket locations.",
+      "files": [],
+      "expectations": ["Follows the two skills in order and passes the resulting spec to to-tickets.", "Respects setup and user decisions and reports only actual results."]
+    }
+  ]
+}

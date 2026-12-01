@@ -5,6 +5,15 @@
   },
   "plugins": [
     {
+      "name": "combo",
+      "source": "./",
+      "description": "Composed workflows using existing agent skills.",
+      "skills": [
+        "./skills/combo/implement-and-pr",
+        "./skills/combo/spec-to-tickets"
+      ]
+    },
+    {
       "name": "engineering",
       "source": "./",
       "description": "engineering skills from luckytime-flow.",
