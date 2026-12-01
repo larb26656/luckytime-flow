@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example title — replace before delivery</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2936;
+      --muted: #4e5f6e;
+      --paper: #f6f8fa;
+      --surface: #fff;
+      --line: #d4dee5;
+      --accent: #075f73;
+      --soft: #e8f4f5;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans Thai", "Thonburi", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; overflow-wrap: anywhere; }
+    main { width: min(100% - 2.5rem, 72rem); margin: 0 auto; padding: 4rem 0 5rem; }
+    header { max-width: 52rem; margin-bottom: 3rem; }
+    .eyebrow { color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
+    h1 { font-size: clamp(2.2rem, 5vw, 4rem); margin: .45rem 0 1rem; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0 0 1rem; }
+    h3 { font-size: 1.15rem; margin: 0 0 .5rem; }
+    p { max-width: 70ch; margin: 0 0 1rem; }
+    .lead { color: var(--muted); font-size: 1.15rem; }
+    section { margin-top: 3.5rem; }
+    a { color: #075f73; text-decoration-thickness: .08em; text-underline-offset: .16em; }
+    :focus-visible { outline: 3px solid #ba5c00; outline-offset: 3px; }
+    .callout { border-left: 4px solid var(--accent); background: var(--soft); padding: 1rem 1.25rem; border-radius: 0 .5rem .5rem 0; }
+    .callout > :last-child, .diagram > :last-child { margin-bottom: 0; }
+    pre, .table-wrap, .diagram { overflow-x: auto; border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); }
+    pre { padding: 1rem 1.25rem; line-height: 1.5; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; }
+    :not(pre) > code { background: #e8eef1; padding: .1em .3em; border-radius: .2em; }
+    table { border-collapse: collapse; width: 100%; text-align: left; }
+    th, td { border-bottom: 1px solid var(--line); padding: .75rem 1rem; vertical-align: top; }
+    th { background: #eef3f5; }
+    tr:last-child td { border-bottom: 0; }
+    figure { margin: 1.5rem 0; }
+    .diagram { padding: 1.25rem; }
+    .diagram svg { display: block; max-width: 100%; height: auto; }
+    figcaption, .meta { color: var(--muted); font-size: .9rem; margin-top: .6rem; }
+    @media (max-width: 40rem) {
+      main { width: min(100% - 2rem, 72rem); padding-top: 2.5rem; }
+      section { margin-top: 2.5rem; }
+      .diagram svg { max-width: none; }
+    }
+    @media print {
+      :root { background: #fff; color: #000; font-size: 11pt; }
+      main { width: 100%; padding: 0; }
+      a { color: inherit; }
+      section, figure, pre, table { break-inside: avoid; }
+      pre, .table-wrap, .diagram { overflow: visible; }
+      .diagram svg { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- STARTER EXAMPLES: replace all metadata and body content before delivery.
+       Set the document language to match the finished text. Keep or adapt only useful styles. -->
+  <main>
+    <header>
+      <p class="eyebrow">Example context</p>
+      <h1>Example title</h1>
+      <p class="lead">Replace this example with the approved explanation.</p>
+    </header>
+    <section aria-labelledby="example-heading">
+      <h2 id="example-heading">Example section</h2>
+      <p>Use the structure that best explains the subject. This section is not required.</p>
+      <aside class="callout"><p>Example callout for a point worth emphasizing.</p></aside>
+      <pre><code>example code</code></pre>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Example comparison">
+        <table><thead><tr><th scope="col">Option</th><th scope="col">Effect</th></tr></thead>
+          <tbody><tr><td>Example</td><td>Replace with actual content.</td></tr></tbody></table>
+      </div>
+      <figure>
+        <div class="diagram" role="img" aria-label="Example diagram placeholder">Embed a Pele-rendered SVG here when useful.</div>
+        <figcaption>Explain what the diagram shows. Retain its Mermaid source in a non-rendered element.</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

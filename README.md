@@ -47,6 +47,7 @@ The interaction skills `wtf`, `wayd`, `prove-it`, `teach-me`, `challenge-me`, an
 | Skill | Description |
 | --- | --- |
 | [extract-element](skills/design-ops/extract-element/SKILL.md) | Extract element bounds and text from images, then regenerate reusable visual assets with Codex imagegen. |
+| [html-explainer](skills/design-ops/html-explainer/SKILL.md) | Draft and review an explanation before creating a standalone HTML explainer with Pele-rendered diagrams. |
 
 ### Database
 

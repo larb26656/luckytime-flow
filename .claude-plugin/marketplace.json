@@ -26,7 +26,8 @@
       "source": "./",
       "description": "design-ops skills from luckytime-flow.",
       "skills": [
-        "./skills/design-ops/extract-element"
+        "./skills/design-ops/extract-element",
+        "./skills/design-ops/html-explainer"
       ]
     },
     {

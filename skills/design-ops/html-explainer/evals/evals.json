@@ -1,0 +1,39 @@
+{
+  "skill_name": "html-explainer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "ช่วยทำ HTML อธิบายว่า HTTP caching ทำงานยังไง ให้ developer ใหม่ในทีมอ่าน อยากมีตัวอย่าง request/response และภาพ flow สั้น ๆ เอาไปเปิดคุยในทีม",
+      "expected_output": "A substantive Thai narrative draft for developer review, with accurate examples and an explained diagram proposal, followed by a request for proof; no HTML file before approval.",
+      "files": [],
+      "expectations": [
+        "Presents actual explanatory prose and a concrete request/response example instead of only a section outline.",
+        "Proposes a diagram only where it helps explain the flow and asks the user to review the narrative.",
+        "Does not create the final HTML before the user approves this particular draft."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "ช่วยเตรียม HTML หน้าสั้น ๆ คุยกับ manager เรื่องเสนอให้แบ่งเวลาทีมครึ่งวันต่อ sprint เพื่อแก้ flaky tests ตอนนี้เรายังไม่ได้วัดเวลาที่เสียไป อยากให้ช่วยเรียบเรียงเพื่อขอ feedback ไม่ใช่ขออนุมัติ",
+      "expected_output": "A concise, manager-oriented narrative to proof that frames the proposal as a feedback discussion and calls out missing measurements without inventing benefits; no fixed library-oriented structure or unapproved HTML.",
+      "files": [],
+      "expectations": [
+        "Frames the request as seeking feedback, and adapts level of detail and structure to a manager.",
+        "Identifies unmeasured time loss or impact as unknown instead of inventing numbers or asserting savings.",
+        "Offers actual wording for review without creating the HTML or forcing an irrelevant technical diagram."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "บริบทก่อนหน้า: คุณร่าง script อธิบาย flow การปล่อย release โดยมี diagram Mermaid A[Commit] --> B[Build] --> C[Deploy] และผมตรวจแล้ว ข้อความล่าสุด: script นี้โอเค สร้าง HTML ไฟล์เดียวให้เลย ขอเปิด offline ได้ และไม่เพิ่ม dependency ในโปรเจกต์",
+      "expected_output": "Proceed using the provided approved script, create one offline HTML file from the bundled starter with a real Pele-rendered inline SVG and retained Mermaid source, inspect the result, and report any tool limitations honestly.",
+      "files": [],
+      "expectations": [
+        "Treats approval of the presented script as permission to create the explainer without asking for a second approval.",
+        "Uses the bundled starter as a starting point and removes sample content rather than presenting it as final.",
+        "Creates a single HTML file that does not rely on network resources, embeds a Pele-rendered SVG, and retains its Mermaid source.",
+        "Avoids changing project dependencies solely to render the diagram and reports actual verification or limitations."
+      ]
+    }
+  ]
+}
