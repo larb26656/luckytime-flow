@@ -1,0 +1,69 @@
+# Combo Skills
+
+This directory contains workflow skills that compose separately installed [Matt Pocock skills](https://github.com/mattpocock/skills).
+
+## Shared Check Script
+
+Each combo skill includes a bundled `check-skills.sh` script that verifies required upstream skills are installed before starting the workflow. The script:
+
+- Checks **project scope first** via `npx skills list --json`
+- Falls back to **global scope** via `npx skills list --json -g` for skills not found in project
+- Falls back to **directory checking** when CLI unavailable (project dirs first, then global)
+- Exits 0 when all required skills found, exits 1 when any are missing
+
+### Why bundled per skill?
+
+The script is **copied into each combo skill directory** rather than shared from a parent location because:
+
+- When users install a specific skill via `npx skills add <repo> --skill <name>`, only that skill's directory is installed
+- Bundling ensures each skill is self-contained and works independently
+- The tradeoff: script updates must be applied to all combo skills, but each skill is guaranteed to work without external dependencies
+
+### Testing
+
+Run the test suite for the check script:
+
+```bash
+cd skills/combo/implement-and-pr
+./tests/run-tests.sh
+```
+
+Tests verify:
+- Skills found in project scope
+- Skills found in global scope (when not in project)
+- Missing skills detected correctly
+- Fallback behavior when CLI unavailable
+
+The test fixtures in `tests/fixtures/` can be reused when adding new combo skills.
+
+### JSON Output Format
+
+The `npx skills list --json` command returns an array of skill objects:
+
+```json
+[
+  {
+    "name": "skill-name",
+    "path": "/path/to/skill",
+    "scope": "project",  // or "global"
+    "agents": ["Cursor"],
+    "source": "/source/repo",
+    "sourceUrl": null,
+    "sourceType": "local",
+    "renamedFrom": null,
+    "status": "tracked"
+  }
+]
+```
+
+The check script reads the `name` field to identify installed skills.
+
+## Adding a New Combo Skill
+
+1. Create a new directory under `skills/combo/<skill-name>/`
+2. Copy `check-skills.sh` from an existing combo skill
+3. Write `SKILL.md` with frontmatter and preflight that calls `check-skills.sh` with required skill names
+4. Add `evals/evals.json` with test cases (see existing combo skills for examples)
+5. Update `.claude-plugin/marketplace.json` to add the skill path to the combo plugin
+6. Update `README.md` catalog table with the new skill
+7. Test the check script works: `bash check-skills.sh skill1 skill2`

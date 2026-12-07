@@ -7,13 +7,18 @@ description: Chain Matt Pocock's to-spec and to-tickets skills to create a spec 
 
 ## Preflight
 
-Before doing any task work, verify that both `to-spec` and `to-tickets` from [Matt Pocock's skills](https://github.com/mattpocock/skills) are available:
+Before doing any task work, verify that both `to-spec` and `to-tickets` from [Matt Pocock's skills](https://github.com/mattpocock/skills) are available by running the bundled check script:
 
-1. Run `npx skills list --json` to check for installed skills. Parse the JSON output to locate skills named `to-spec` and `to-tickets`.
-2. If the CLI is unavailable or fails, fall back to checking the agent's skill directories for `SKILL.md` files with `name: to-spec` and `name: to-tickets` in their YAML frontmatter.
-3. For each found skill, verify its instructions can be read and that it matches the expected Matt Pocock skill (by checking the skill content or structure, not by author metadata which may include credits to other contributors).
+```bash
+bash check-skills.sh to-spec to-tickets
+```
 
-If either skill is missing, inaccessible, or cannot be verified, report every unresolved dependency and link to the upstream repository. Stop without starting the chain. Do not install skills, substitute another workflow, or claim a dependency was invoked when it was not.
+The check script searches for skills in this order:
+1. Project scope via `npx skills list --json` (checks installed project skills)
+2. Global scope via `npx skills list --json -g` (for skills not found in project)
+3. Fallback to directory checking when CLI unavailable (project directories first, then global)
+
+If the check exits non-zero, report the missing skills and link to https://github.com/mattpocock/skills. Stop without starting the chain. Do not install skills, substitute another workflow, or claim a dependency was invoked when it was not.
 
 ## Workflow
 

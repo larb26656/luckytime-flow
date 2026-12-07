@@ -9,6 +9,7 @@ This repository contains reusable agent skills grouped by topic, not an applicat
 - When adding, moving, or removing a skill, update the appropriate plugin's `skills` list in [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) and the catalog in [README.md](README.md).
 - Keep supporting scripts, assets, references, and evaluation cases inside the relevant skill directory. Update existing evaluation cases when behavior or activation rules change.
 - Preserve the explicit-invocation requirements documented in the README for interaction skills. Preserve assessment-only and discussion-only boundaries where specified by a skill.
+- For combo skills that depend on other skills, include the bundled `check-skills.sh` script. See [skills/combo/README.md](skills/combo/README.md) for details on the shared check approach and testing.
 
 ## Verification
 
