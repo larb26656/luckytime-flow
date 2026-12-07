@@ -1,6 +1,7 @@
 ---
 name: no-lie
 description: Audit the agent's previous factual claims against directly inspected sources. Explicit user invocation only; never activate automatically from topic or keywords.
+disable-model-invocation: true
 ---
 
 # No Lie

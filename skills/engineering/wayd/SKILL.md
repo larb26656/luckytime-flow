@@ -1,6 +1,7 @@
 ---
 name: wayd
 description: Report what the agent is doing or has done, including outcomes, decisions, verification, blockers, and next steps, like an engineer reporting to a manager. Explicit user invocation only; never activate automatically from topic or keywords.
+disable-model-invocation: true
 ---
 
 # What Are You Doing?

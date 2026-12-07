@@ -5,6 +5,7 @@ This repository contains reusable agent skills grouped by topic, not an applicat
 ## Working on skills
 
 - Place each skill at `skills/<category>/<skill-name>/SKILL.md`. Give it YAML frontmatter with a repository-unique `name` and a `description` that states when to use it.
+- Explicit-only or side-effecting workflow skills set `disable-model-invocation: true`. Keep explicit-invocation wording in the description, because agents other than Claude Code may ignore this field. In Claude Code, a skill with this flag cannot be invoked by the model through the Skill tool, so another skill cannot chain it that way.
 - Keep instructions reusable across projects. Inspect the target project's conventions rather than hard-coding assumptions about its stack or deployment.
 - When adding, moving, or removing a skill, update the appropriate plugin's `skills` list in [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) and the catalog in [README.md](README.md).
 - Keep supporting scripts, assets, references, and evaluation cases inside the relevant skill directory. Update existing evaluation cases when behavior or activation rules change.

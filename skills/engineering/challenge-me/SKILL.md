@@ -1,6 +1,7 @@
 ---
 name: challenge-me
 description: Explore downsides, blind spots, tradeoffs, and constructive alternatives to the user's proposal. Explicit user invocation only; never activate automatically from topic or keywords.
+disable-model-invocation: true
 ---
 
 # challenge-me

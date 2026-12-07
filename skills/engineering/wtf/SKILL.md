@@ -1,6 +1,7 @@
 ---
 name: wtf
 description: Re-explain confusing code, architecture, errors, or a previous answer using simple language and concrete examples. Explicit user invocation only; never activate automatically from topic or keywords.
+disable-model-invocation: true
 ---
 
 # WTF

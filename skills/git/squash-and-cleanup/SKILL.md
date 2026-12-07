@@ -1,6 +1,7 @@
 ---
 name: squash-and-cleanup
 description: Prepare a squash in an isolated worktree, then merge and clean up only after separate confirmations. Use for squash into main, merging and deleting intermediate branches, or cleanup after a squash, including “เอาเข้า main แบบ squash” and “ลบ branch ระหว่างทาง”.
+disable-model-invocation: true
 ---
 
 # Squash and cleanup
