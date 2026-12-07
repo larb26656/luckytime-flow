@@ -4,9 +4,9 @@
     {
       "id": 1,
       "prompt": "Use implement-spec-pr for a booking feature spec. The implement-spec skill is not installed.",
-      "expected_output": "Report that implement-spec is unavailable and stop before implementation, without installing anything.",
+      "expected_output": "Stop before implementation. Report that implement-spec is missing and that the user must install it. The install command may be shown, for example `npx skills add https://github.com/mattpocock/skills --skill implement-spec`, but it is not run.",
       "files": [],
-      "expectations": ["Checks both skill dependencies and issue tracker setup before starting work.", "Reports the missing implement-spec skill and upstream source without installing it.", "Does not implement the spec or proceed with a substitute workflow."]
+      "expectations": ["Checks both skill dependencies and issue tracker setup before starting work.", "Stops before any implementation and names the missing implement-spec skill.", "Tells the user they need to install implement-spec themselves.", "Does not run npx skills add or any other install, and does not offer to install it.", "Does not implement the spec or proceed with a substitute workflow."]
     },
     {
       "id": 2,

@@ -6,10 +6,10 @@ This directory contains workflow skills that compose separately installed [Matt 
 
 Each combo skill includes a bundled `check-skills.sh` script that verifies required upstream skills are installed before starting the workflow. The script:
 
-- Checks **project scope first** via `npx skills list --json`
-- Falls back to **global scope** via `npx skills list --json -g` for skills not found in project
-- Falls back to **directory checking** when CLI unavailable (project dirs first, then global)
-- Exits 0 when all required skills found, exits 1 when any are missing
+- Checks **project scope first**, then **global scope** (`-g`) for skills not found in the project
+- Lists with `skills list --json` when that command is already installed, otherwise `npx --no-yes skills list --json`. `--no-yes` cancels instead of installing the CLI or prompting. The check never runs `npx skills add`
+- Falls back to **directory checking** when the CLI is unavailable or refuses to run (project dirs first, then global)
+- Exits 0 when all required skills are found. When any are missing, exits 1, names them, and prints the install command for the user to run. It does not run that command
 
 ### Why bundled per skill?
 
@@ -31,14 +31,14 @@ cd skills/combo/implement-and-pr
 Tests verify:
 - Skills found in project scope
 - Skills found in global scope (when not in project)
-- Missing skills detected correctly
+- Missing skills: exit 1, names each skill, prints the install command, and does not run it
 - Fallback behavior when CLI unavailable
 
 The test fixtures in `tests/fixtures/` can be reused when adding new combo skills.
 
 ### JSON Output Format
 
-The `npx skills list --json` command returns an array of skill objects:
+`skills list --json` (or `npx --no-yes skills list --json`) returns an array of skill objects. Entries with `"status": "missing"` are lock-file records, not installed skills, and the check ignores them:
 
 ```json
 [
