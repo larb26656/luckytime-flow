@@ -42,6 +42,7 @@ These workflows compose separately installed [Matt Pocock skills](https://github
 | [refactor-advice](skills/engineering/refactor-advice/SKILL.md) | Compare practical refactoring options grounded in existing code, with tradeoffs, impact, a recommendation, and incremental verification steps; advice-only by default. |
 | [is-safe-to-remove](skills/engineering/is-safe-to-remove/SKILL.md) | Assess removal safety, dependencies, impact, risk, and confidence without changing or deleting anything; implementation is a separate task. |
 | [trace-impact](skills/engineering/trace-impact/SKILL.md) | Trace the impact of function, interface, schema, or API changes through dependencies and callers, with source evidence and targeted test scenarios. |
+| [plan-tests](skills/engineering/plan-tests/SKILL.md) | Design a test plan by identifying expected behaviors, analyzing risk and coverage, and allocating testing boundaries without writing test code. |
 | [wtf](skills/engineering/wtf/SKILL.md) | Re-explain confusing concepts or code using simple mental models and concrete examples. |
 | [wayd](skills/engineering/wayd/SKILL.md) | Report work progress, decisions, verification, blockers, and next steps without modifying code. |
 | [prove-it](skills/engineering/prove-it/SKILL.md) | Demonstrate completed work with fresh, reproducible evidence. |
