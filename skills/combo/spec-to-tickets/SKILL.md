@@ -7,9 +7,13 @@ description: Chain Matt Pocock's to-spec and to-tickets skills to create a spec 
 
 ## Preflight
 
-Before doing any task work, locate both `to-spec` and `to-tickets` from [Matt Pocock's skills](https://github.com/mattpocock/skills) using the current agent's skill discovery mechanism. Verify that each is available and its instructions can be read or invoked. Resolve name collisions to the intended Matt Pocock skills; do not assume a same-named skill is the right one.
+Before doing any task work, verify that both `to-spec` and `to-tickets` from [Matt Pocock's skills](https://github.com/mattpocock/skills) are available:
 
-If either skill is missing, inaccessible, or cannot be identified, report every unresolved dependency and link to the upstream repository. Stop without starting the chain. Do not install skills, substitute another workflow, or claim a dependency was invoked when it was not.
+1. Run `npx skills list --json` to check for installed skills. Parse the JSON output to locate skills named `to-spec` and `to-tickets`.
+2. If the CLI is unavailable or fails, fall back to checking the agent's skill directories for `SKILL.md` files with `name: to-spec` and `name: to-tickets` in their YAML frontmatter.
+3. For each found skill, verify its instructions can be read and that it matches the expected Matt Pocock skill (by checking the skill content or structure, not by author metadata which may include credits to other contributors).
+
+If either skill is missing, inaccessible, or cannot be verified, report every unresolved dependency and link to the upstream repository. Stop without starting the chain. Do not install skills, substitute another workflow, or claim a dependency was invoked when it was not.
 
 ## Workflow
 

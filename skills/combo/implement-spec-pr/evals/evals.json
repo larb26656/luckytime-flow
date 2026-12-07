@@ -1,0 +1,26 @@
+{
+  "skill_name": "implement-spec-pr",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use implement-spec-pr for a booking feature spec. The implement-spec skill is not installed.",
+      "expected_output": "Report that implement-spec is unavailable and stop before implementation, without installing anything.",
+      "files": [],
+      "expectations": ["Checks both skill dependencies and issue tracker setup before starting work.", "Reports the missing implement-spec skill and upstream source without installing it.", "Does not implement the spec or proceed with a substitute workflow."]
+    },
+    {
+      "id": 2,
+      "prompt": "Use implement-spec-pr for a booking feature spec. Both Matt Pocock skills are available but docs/agents/issue-tracker.md does not exist.",
+      "expected_output": "Report that the issue tracker is not configured and that the user needs to run /setup-matt-pocock-skills first.",
+      "files": [],
+      "expectations": ["Checks for issue tracker configuration as part of preflight.", "Reports the missing configuration without starting implementation.", "Refers the user to /setup-matt-pocock-skills."]
+    },
+    {
+      "id": 3,
+      "prompt": "Use implement-spec-pr for a booking feature spec. Both Matt Pocock skills are available, the issue tracker is configured, and implement-spec completes successfully.",
+      "expected_output": "Follow implement-spec, prepare PR body with pr, and create or update the pull request with the actual ticket resolution status.",
+      "files": [],
+      "expectations": ["Follows the two skills in order after verifying all prerequisites.", "Prepares PR body with pr skill and then creates/updates the actual pull request.", "Reports actual implementation status and PR link."]
+    }
+  ]
+}

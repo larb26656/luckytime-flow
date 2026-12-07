@@ -32,6 +32,7 @@ These workflows compose separately installed [Matt Pocock skills](https://github
 | Skill | Description | Required skills |
 | --- | --- | --- |
 | [implement-and-pr](skills/combo/implement-and-pr/SKILL.md) | Implement a task, then prepare and create a pull request. | `implement`, `pr` |
+| [implement-spec-pr](skills/combo/implement-spec-pr/SKILL.md) | Implement a spec with tickets on an integration branch, then prepare and create a pull request. Requires issue tracker setup. | `implement-spec`, `pr` |
 | [spec-to-tickets](skills/combo/spec-to-tickets/SKILL.md) | Create a spec, then turn it into tickets. | `to-spec`, `to-tickets` |
 
 ### Engineering
