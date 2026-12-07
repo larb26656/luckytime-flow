@@ -1,6 +1,7 @@
 ---
 name: prove-it
 description: Collect fresh, concrete evidence that requested work actually works. Explicit user invocation only; never activate automatically from topic or keywords.
+disable-model-invocation: true
 ---
 
 # prove-it

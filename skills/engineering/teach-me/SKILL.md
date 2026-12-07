@@ -1,6 +1,7 @@
 ---
 name: teach-me
 description: Teach a technical concept interactively until the user can apply it. Explicit user invocation only; never activate automatically from topic or keywords.
+disable-model-invocation: true
 ---
 
 # teach-me

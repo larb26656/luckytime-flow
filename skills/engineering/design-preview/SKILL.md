@@ -8,6 +8,7 @@ description: >-
   “ขอคุยแนวทางก่อน ยังไม่ต้องทำ”, or “show me the approach and files before we implement”.
   Do not activate for ordinary coding requests. This is discussion-only:
   confirmation does not trigger implementation.
+disable-model-invocation: true
 ---
 
 # Design preview
