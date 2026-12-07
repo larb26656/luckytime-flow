@@ -1,0 +1,12 @@
+name: Check combo scripts
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash skills/combo/shared/sync-check-skills.sh --check
