@@ -45,13 +45,14 @@ These workflows compose separately installed [Matt Pocock skills](https://github
 | [trace-impact](skills/engineering/trace-impact/SKILL.md) | Trace the impact of function, interface, schema, or API changes through dependencies and callers, with source evidence and targeted test scenarios. |
 | [plan-tests](skills/engineering/plan-tests/SKILL.md) | Design a test plan by identifying expected behaviors, analyzing risk and coverage, and allocating testing boundaries without writing test code. |
 | [wtf](skills/engineering/wtf/SKILL.md) | Re-explain confusing concepts or code using simple mental models and concrete examples. |
+| [woym](skills/engineering/woym/SKILL.md) | Share a concrete, informal preliminary approach for discussion. |
 | [wayd](skills/engineering/wayd/SKILL.md) | Report work progress, decisions, verification, blockers, and next steps without modifying code. |
 | [prove-it](skills/engineering/prove-it/SKILL.md) | Demonstrate completed work with fresh, reproducible evidence. |
 | [teach-me](skills/engineering/teach-me/SKILL.md) | Teach technical concepts interactively. |
 | [challenge-me](skills/engineering/challenge-me/SKILL.md) | Explore downsides, blind spots, tradeoffs and constructive alternatives. |
 | [no-lie](skills/engineering/no-lie/SKILL.md) | Explicitly invoked audit of previous claims using directly inspected references, verdicts, and corrections. |
 
-The interaction skills `wtf`, `wayd`, `prove-it`, `teach-me`, `challenge-me`, and `no-lie` require explicit user invocation (slash command or native skill selection). Topic or keyword matching alone must not activate them. This is an instruction-level convention; runtime enforcement depends on the agent.
+The interaction skills `wtf`, `woym`, `wayd`, `prove-it`, `teach-me`, `challenge-me`, and `no-lie` require explicit user invocation (slash command or native skill selection). Topic or keyword matching alone must not activate them. This is an instruction-level convention; runtime enforcement depends on the agent.
 
 ### Design Ops
 
