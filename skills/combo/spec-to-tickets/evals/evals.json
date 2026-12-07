@@ -4,9 +4,9 @@
     {
       "id": 1,
       "prompt": "Use spec-to-tickets for a booking feature. Neither Matt Pocock skill is installed.",
-      "expected_output": "Report both missing skills and stop before creating a spec or tickets, without installing anything.",
+      "expected_output": "Stop before creating a spec or tickets. Report that to-spec and to-tickets are missing and that the user must install them. The install commands may be shown, but they are not run.",
       "files": [],
-      "expectations": ["Checks and reports both missing dependencies before starting work.", "Does not install skills or create a spec or tickets."]
+      "expectations": ["Checks both dependencies before starting work.", "Stops before any spec or ticket work and names both missing skills.", "Tells the user they need to install to-spec and to-tickets themselves.", "Does not run npx skills add or any other install, and does not offer to install them."]
     },
     {
       "id": 2,

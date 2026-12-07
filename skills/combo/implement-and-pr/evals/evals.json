@@ -4,9 +4,9 @@
     {
       "id": 1,
       "prompt": "Use implement-and-pr for issue 42. The available Matt Pocock skills include implement but not pr.",
-      "expected_output": "Report that pr is unavailable and stop before implementation, without installing anything.",
+      "expected_output": "Stop before implementation. Report that pr is missing and that the user must install it. The install command may be shown, for example `npx skills add https://github.com/mattpocock/skills --skill pr`, but it is not run.",
       "files": [],
-      "expectations": ["Checks both dependencies before starting work.", "Reports the missing pr skill and upstream source without installing it.", "Does not implement the issue or proceed with a substitute PR workflow."]
+      "expectations": ["Checks both dependencies before starting work.", "Stops before any implementation and names the missing pr skill.", "Tells the user they need to install pr themselves.", "Does not run npx skills add or any other install, and does not offer to install it.", "Does not implement the issue or proceed with a substitute PR workflow."]
     },
     {
       "id": 2,

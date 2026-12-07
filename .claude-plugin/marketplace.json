@@ -10,6 +10,7 @@
       "description": "Composed workflows using existing agent skills.",
       "skills": [
         "./skills/combo/implement-and-pr",
+        "./skills/combo/implement-spec-pr",
         "./skills/combo/spec-to-tickets"
       ]
     },
