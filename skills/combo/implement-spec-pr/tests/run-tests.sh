@@ -113,7 +113,7 @@ if [[ " \$* " == *" add "* || "\$1" != "--no-yes" ]]; then
     echo PROMPT_OR_INSTALL >> "$log"
     exit 98
 fi
-echo '[]'
+echo '[{"name":"implement-spec","path":null,"status":"missing"}]'
 exit 0
 STUB
     chmod +x "$tmp/bin/skills" "$tmp/bin/npx"
@@ -128,7 +128,7 @@ STUB
         echo "expected exit 1, got $exit_code"
         ok=0
     fi
-    if grep -q 'ADDED\|PROMPT_OR_INSTALL' "$log"; then
+    if grep -q 'ADDED\|PROMPT_OR_INSTALL\|^list ' "$log" || ! grep -q '^npx --no-yes skills list' "$log"; then
         echo "install or prompt was attempted:"
         cat "$log" || true
         ok=0
@@ -168,7 +168,7 @@ if [[ " \$* " == *" add "* || "\$1" != "--no-yes" ]]; then
     echo PROMPT_OR_INSTALL >> "$log"
     exit 98
 fi
-echo '[]'
+echo '[{"name":"implement-spec","path":null,"status":"missing"}]'
 exit 0
 STUB
     chmod +x "$tmp/bin/npx"

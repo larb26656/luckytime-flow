@@ -21,14 +21,6 @@ FOUND_SKILLS=()
 # negation of the documented `--yes` flag and cancels instead of installing or prompting.
 list_skills_json() {
     local scope_flag="$1"
-    if command -v skills >/dev/null 2>&1; then
-        if [[ -n "$scope_flag" ]]; then
-            skills list --json "$scope_flag"
-        else
-            skills list --json
-        fi
-        return
-    fi
     if command -v npx >/dev/null 2>&1; then
         if [[ -n "$scope_flag" ]]; then
             npx --no-yes skills list --json "$scope_flag"
