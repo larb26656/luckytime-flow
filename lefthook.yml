@@ -1,0 +1,4 @@
+pre-commit:
+  commands:
+    check-combo-scripts:
+      run: bash skills/combo/shared/sync-check-skills.sh --check

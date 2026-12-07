@@ -12,12 +12,8 @@ Before doing any task work, verify that both `implement-spec` and `pr` from [Mat
 
 1. Run the bundled check script to verify required skills:
    ```bash
-   bash check-skills.sh implement-spec pr
+   bash <skill-directory>/check-skills.sh implement-spec pr
    ```
-   The check script searches for skills in this order:
-   - Project scope via `npx --no-yes skills list --json`. `--no-yes` is npm's negation of `--yes`: it cancels instead of installing the CLI or prompting. Do not run `npx skills list` without `--no-yes`.
-   - Global scope the same way, with `-g`, for skills not found in the project.
-   - Fallback to directory checking when the CLI is unavailable or refuses to run (project directories first, then global).
 
 2. Check that the issue tracker is configured by looking for `docs/agents/issue-tracker.md`. If missing, report that the user needs to run `/setup-matt-pocock-skills` first, as `implement-spec` requires an issue tracker to fetch the spec and tickets.
 

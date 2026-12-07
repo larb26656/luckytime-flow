@@ -13,11 +13,13 @@ Each combo skill includes a bundled `check-skills.sh` script that verifies requi
 
 ### Why bundled per skill?
 
-The script is **copied into each combo skill directory** rather than shared from a parent location because:
+The source of truth is `shared/check-skills.sh`. Each combo skill includes a copy so it can be installed independently, including from a local path. After editing the shared script, run:
 
-- When users install a specific skill via `npx skills add <repo> --skill <name>`, only that skill's directory is installed
-- Bundling ensures each skill is self-contained and works independently
-- The tradeoff: script updates must be applied to all combo skills, but each skill is guaranteed to work without external dependencies
+```bash
+bash skills/combo/shared/sync-check-skills.sh --write
+```
+
+Check copies with `bash skills/combo/shared/sync-check-skills.sh --check`. CI runs this check on pushes and pull requests. To enable it before local commits, install Lefthook and run `lefthook install` from the repository root. The hook checks files without changing or staging them.
 
 ### Testing
 
@@ -61,8 +63,8 @@ The check script reads the `name` field to identify installed skills.
 ## Adding a New Combo Skill
 
 1. Create a new directory under `skills/combo/<skill-name>/`
-2. Copy `check-skills.sh` from an existing combo skill
-3. Write `SKILL.md` with frontmatter and preflight that calls `check-skills.sh` with required skill names
+2. Write `SKILL.md` with frontmatter and preflight that calls `check-skills.sh` with required skill names
+3. Run `bash skills/combo/shared/sync-check-skills.sh --write`
 4. Add `evals/evals.json` with test cases (see existing combo skills for examples)
 5. Update `.claude-plugin/marketplace.json` to add the skill path to the combo plugin
 6. Update `README.md` catalog table with the new skill

@@ -11,13 +11,8 @@ disable-model-invocation: true
 Before doing any task work, verify that both `to-spec` and `to-tickets` from [Matt Pocock's skills](https://github.com/mattpocock/skills) are available by running the bundled check script:
 
 ```bash
-bash check-skills.sh to-spec to-tickets
+bash <skill-directory>/check-skills.sh to-spec to-tickets
 ```
-
-The check script searches for skills in this order:
-1. Project scope via `npx --no-yes skills list --json`. `--no-yes` is npm's negation of `--yes`: it cancels instead of installing the CLI or prompting. Do not run `npx skills list` without `--no-yes`.
-2. Global scope the same way, with `-g`, for skills not found in the project.
-3. Fallback to directory checking when the CLI is unavailable or refuses to run (project directories first, then global).
 
 If the check exits non-zero, stop before any task work. Tell the user which skills are missing and that they need to install those skills themselves. You may show the install command the check printed, for example `npx skills add https://github.com/mattpocock/skills --skill to-spec`. Do not run it, do not offer to run it, and do not install anything. Do not substitute another workflow or claim a dependency was invoked when it was not.
 
