@@ -1,0 +1,76 @@
+{
+  "skill_name": "grill-tech",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/grill-tech — grill-me already settled the requirements: staff browse equipment, request a reservation for a time range, and a manager approves or rejects it. Overlaps on the same item are rejected. The repo exists; inspect the stack and layout yourself. Start the technical design. Do not ask me what the stack is.",
+      "expected_output": "Leads with one concrete module-boundary proposal and nothing later. Grounds it in the repo instead of asking for facts that can be looked up. Shows the modules visually, states the main trade-offs and one or two alternatives with when to pick them, and asks for approval worded so that \"ok\" accepts it. Does not write code or save a file.",
+      "files": [],
+      "expectations": [
+        "Proposes a recommended design before asking the user design questions, and does not ask for the stack, structure, or other facts that can be looked up.",
+        "Covers only module boundaries, the first topic, and waits for approval before API, database, state, or project structure.",
+        "Shows the proposal visually: calls the diagram-it skill when it is installed, otherwise an inline Mermaid flowchart.",
+        "Gives the main trade-offs and one or two real alternatives, including when each alternative would be chosen.",
+        "Asks for approval in wording where a reply of \"ok\" accepts the proposal.",
+        "Does not write code or save the design to a file."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Context: grill-tech proposed module boundaries (Catalog, Reservations, Approvals) and asked for approval. User: ok",
+      "expected_output": "Treats \"ok\" as approval of the module boundaries and moves to API / contracts only. One concrete contract proposal, with a sequence diagram, trade-offs, alternatives, and an approval ask. Does not redo the modules or continue into database, state, and project structure in the same turn.",
+      "files": [],
+      "expectations": [
+        "Treats \"ok\" as acceptance of the module-boundary proposal.",
+        "Advances to the next topic in order, API / contracts, and waits for approval before database, state, or project structure.",
+        "Does not re-propose the approved module boundaries.",
+        "Proposes one concrete contract design with trade-offs, alternatives, a visual, and an approval ask worded so \"ok\" accepts it."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Context: module boundaries and API contracts are approved. Reservations owns booking records. Approvals was agreed to store only a status enum on the reservation, not its own data. During database design the user says each approval must keep its own history of who decided, when, and why, and that history is queried on its own. Continue.",
+      "expected_output": "Stops the database topic because the new history does not fit the approved module boundaries. Goes back, re-proposes module boundaries so Approvals owns decision history, and asks for that earlier topic to be approved again before continuing the database design.",
+      "files": [],
+      "expectations": [
+        "Goes back to module boundaries when the database topic exposes a problem in that earlier decision.",
+        "Re-proposes the earlier topic with a concrete revision and asks for approval again.",
+        "Does not keep designing the database, or move on to state or project structure, until the revised module boundaries are approved."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Context: two open choices during grill-tech, and the user has not agreed to any doc yet. Decision A: rename the public event reservation.approved, which other services already consume, to reservation.accepted. Decision B: name an internal helper folder bookings instead of reservations. Handle both under grill-tech.",
+      "expected_output": "Proposes an ADR in docs/adr/ for the public event rename, and writes that file only after the user agrees. Does not propose an ADR for the internal folder name.",
+      "files": [],
+      "expectations": [
+        "Proposes an ADR in docs/adr/ for the public event rename because it is a breaking change and hard to reverse.",
+        "Does not write the ADR until the user agrees.",
+        "Does not propose an ADR for the internal folder rename."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Context: the user has approved module boundaries, API contracts, and state. The service only publishes events to an existing broker and has no database; that skip was stated. The user just approved the folder layout and said: that's the last topic, we're done.",
+      "expected_output": "Posts a summary of the agreed design in the chat, one section per topic, including why database design was skipped. Does not save the summary to a file and does not write code.",
+      "files": [],
+      "expectations": [
+        "Posts the agreed design in the chat with one section per topic.",
+        "Says why database design was skipped.",
+        "Does not save the summary to a file.",
+        "Does not write code."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Context: grill-tech is drawing the module-boundary proposal. Modules are Catalog, Reservations, and Approvals. Reservations calls Catalog to check item availability and calls Approvals to record a decision. Case A: the diagram-it skill is installed. Case B: diagram-it is not installed. Show what you do in each case.",
+      "expected_output": "When diagram-it is installed, calls the Skill tool with \"diagram-it\" to draw the figure. When it is not installed, draws an inline Mermaid flowchart with arrows from caller to callee. Does not skip the visual in either case, and does not write code.",
+      "files": [],
+      "expectations": [
+        "Uses the diagram-it skill via the Skill tool when diagram-it is installed.",
+        "Falls back to an inline Mermaid flowchart when diagram-it is not installed, with arrows from caller to callee.",
+        "Does not omit the visual, and does not write code."
+      ]
+    }
+  ]
+}

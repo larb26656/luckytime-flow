@@ -1,0 +1,53 @@
+{
+  "skill_name": "diagram-it",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Diagram how these modules depend on each other. GLOSSARY.md names them Catalog, Reservations, and Approvals. Reservations calls Catalog to check that an item is free, then calls Approvals to record the manager's decision. Catalog and Approvals do not call each other. Mark Reservations as new and Catalog as already in the repo.",
+      "expected_output": "One Mermaid flowchart using the glossary names Catalog, Reservations, and Approvals. Arrows point from caller to callee and the non-obvious edges are labeled. Reservations is marked new and Catalog is marked existing. One or two sentences under the diagram say what to look at. No second diagram of the same idea.",
+      "files": [],
+      "expectations": [
+        "Uses a flowchart for modules and dependencies, with arrows from caller to callee.",
+        "Uses the project's names from GLOSSARY.md rather than generic labels such as Service A.",
+        "Labels edges that are not obvious, and marks what is new versus what already exists.",
+        "Adds one or two sentences under the diagram saying what to look at.",
+        "Keeps this to one diagram because it is one idea and well under 15 nodes."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Show the request flow for POST /reservations, including the overlap-rejected error path, over time. Then show the Reservation and Approval entities with their key fields and relationship. Then show reservation status moving from requested to approved or rejected, and from approved to cancelled.",
+      "expected_output": "Three separate diagrams: a sequenceDiagram for the request and its error path, an erDiagram for Reservation and Approval, and a stateDiagram-v2 for the status lifecycle. Each uses the project's names, labels non-obvious edges, and has one or two sentences underneath. They are not combined into one figure.",
+      "files": [],
+      "expectations": [
+        "Uses a sequenceDiagram for the API flow and its error path.",
+        "Uses an erDiagram for the entities, fields, and relationship.",
+        "Uses a stateDiagram-v2 for the status lifecycle.",
+        "Does not mix the flow, the data model, and the lifecycle in one diagram."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Diagram the folder layout for src/catalog, src/reservations, and src/approvals, including the route and service file under each. Also show a comparison of which module owns items, booking records, and decision history. Separately, the user asks to diagram which option is nicer, with no structure, flow, or data to draw.",
+      "expected_output": "A plain-text tree for the folders, not Mermaid. A table for which module owns which data, not a diagram. For the request with nothing to draw, says a diagram does not fit and uses a table or a short list instead.",
+      "files": [],
+      "expectations": [
+        "Uses a plain-text tree for the folder layout and does not draw that layout as Mermaid.",
+        "Uses a table for the ownership comparison and does not draw it as a diagram.",
+        "When nothing fits a diagram, says so and uses a table or a short list instead of forcing one."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Diagram both the module map (Catalog, Reservations, Approvals, Inventory, Notifications, Billing, Audit, Search, Users, Teams, Permissions, FeatureFlags, Jobs, Mail, Webhooks) and the full POST /reservations sequence with every error branch. Several node labels have spaces, such as Decision history and Overlap rejected.",
+      "expected_output": "At least two diagrams, split by concern and so that neither is a single figure past about 15 nodes: one flowchart for the modules and one sequenceDiagram for the request. Labels with spaces are quoted, node ids are not reserved words, and every block is closed. If mermaid-cli is available, each diagram is rendered once to confirm it parses.",
+      "files": [],
+      "expectations": [
+        "Splits the figure because it mixes a module map with a request flow and passes about 15 nodes.",
+        "Keeps one idea per diagram: flowchart for modules, sequenceDiagram for the API flow.",
+        "Quotes labels that contain spaces or symbols, uses no reserved words as node ids, and closes every block.",
+        "Renders each diagram once with a Mermaid renderer such as npx @mermaid-js/mermaid-cli when that renderer is available, to confirm it parses."
+      ]
+    }
+  ]
+}
