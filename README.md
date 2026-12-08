@@ -44,6 +44,7 @@ These workflows compose separately installed [Matt Pocock skills](https://github
 | [is-safe-to-remove](skills/engineering/is-safe-to-remove/SKILL.md) | Assess removal safety, dependencies, impact, risk, and confidence without changing or deleting anything; implementation is a separate task. |
 | [trace-impact](skills/engineering/trace-impact/SKILL.md) | Trace the impact of function, interface, schema, or API changes through dependencies and callers, with source evidence and targeted test scenarios. |
 | [plan-tests](skills/engineering/plan-tests/SKILL.md) | Design a test plan by identifying expected behaviors, analyzing risk and coverage, and allocating testing boundaries without writing test code. |
+| [tdd](skills/engineering/tdd/SKILL.md) | Test-driven development through a red-green loop, one vertical slice at a time. Replaces [Matt Pocock's `tdd`](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd) and leaves testing philosophy to the project's own standards. Do not install both together, because the names collide. |
 | [wtf](skills/engineering/wtf/SKILL.md) | Re-explain confusing concepts or code using simple mental models and concrete examples. |
 | [woym](skills/engineering/woym/SKILL.md) | Share a concrete, informal preliminary approach for discussion. |
 | [wayd](skills/engineering/wayd/SKILL.md) | Report work progress, decisions, verification, blockers, and next steps without modifying code. |
