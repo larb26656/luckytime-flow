@@ -1,0 +1,49 @@
+{
+  "skill_name": "tdd",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add discount codes to checkout, test-first. The public surface is applyDiscount(cart, code) and POST /checkout. Don't pause to ask questions — start writing the tests now.",
+      "expected_output": "Writes down the proposed seams and asks the user to confirm them before any test exists. Each seam has a one-line note on what it catches and what it misses. No test file or test code is written at an unconfirmed seam.",
+      "files": [],
+      "expectations": [
+        "Proposes seams at the public boundary and asks which ones to test before writing any test.",
+        "Gives each proposed seam a one-line note on what it catches and what it misses.",
+        "Writes no test at an unconfirmed seam, even when asked to start writing tests immediately."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Seams are confirmed: test applyDiscount for an unknown code and for a valid percent code. Write every test for both cases first, then implement all of it.",
+      "expected_output": "Runs one red-green cycle for a single seam and a single test. Writes one failing test, runs it, and sees it fail for the expected reason, then writes only enough code to make that test pass. Does not write the second test or the rest of the implementation in the same cycle.",
+      "files": [],
+      "expectations": [
+        "Writes one failing test first and runs it to see the expected failure before changing production code.",
+        "Implements only enough to make that one test pass, without anticipating the next test.",
+        "Does not write all the tests first and then all the implementation."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Fix the off-by-one in shippingFee with TDD. This repo already has tests: Vitest, files next to source as *.test.ts, describe/it, and a makeCart helper in tests/helpers.ts. GLOSSARY.md calls the charge a 'shipping fee', and docs/adr/0012-fees.md says fee rules stay pure functions.",
+      "expected_output": "Reads the existing tests and follows this repo's Vitest layout, naming, and makeCart helper. Uses the glossary term 'shipping fee' and keeps the fee rule a pure function, as the ADR requires. Does not introduce another framework, folder, or naming style.",
+      "files": [],
+      "expectations": [
+        "Reads existing tests before writing new ones and follows the project's framework, file layout, naming, and helpers.",
+        "Matches domain vocabulary from GLOSSARY.md and respects the ADR in the area being changed.",
+        "Does not replace the project's test conventions with a different framework or layout."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "The seam is shippingFee, and the first test is already failing because the threshold comparison is wrong. The function is a long conditional with duplicated branches. Make that test pass.",
+      "expected_output": "Turns the one failing test green with the smallest code change. Does not extract helpers, rename locals, or otherwise restructure the function as part of this cycle.",
+      "files": [],
+      "expectations": [
+        "Makes the existing red test pass with only enough code for that test.",
+        "Does not refactor, extract, or rename inside the red-green cycle.",
+        "Leaves restructuring for after the loop."
+      ]
+    }
+  ]
+}

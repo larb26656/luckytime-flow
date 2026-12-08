@@ -26,6 +26,7 @@
         "./skills/engineering/plan-tests",
         "./skills/engineering/prove-it",
         "./skills/engineering/refactor-advice",
+        "./skills/engineering/tdd",
         "./skills/engineering/teach-me",
         "./skills/engineering/trace-impact",
         "./skills/engineering/wayd",
