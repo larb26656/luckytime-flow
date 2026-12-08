@@ -21,6 +21,7 @@
       "skills": [
         "./skills/engineering/challenge-me",
         "./skills/engineering/design-preview",
+        "./skills/engineering/grill-tech",
         "./skills/engineering/is-safe-to-remove",
         "./skills/engineering/no-lie",
         "./skills/engineering/plan-tests",
@@ -39,6 +40,7 @@
       "source": "./",
       "description": "design-ops skills from luckytime-flow.",
       "skills": [
+        "./skills/design-ops/diagram-it",
         "./skills/design-ops/extract-element",
         "./skills/design-ops/html-explainer"
       ]

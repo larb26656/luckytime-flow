@@ -52,13 +52,15 @@ These workflows compose separately installed [Matt Pocock skills](https://github
 | [teach-me](skills/engineering/teach-me/SKILL.md) | Teach technical concepts interactively. |
 | [challenge-me](skills/engineering/challenge-me/SKILL.md) | Explore downsides, blind spots, tradeoffs and constructive alternatives. |
 | [no-lie](skills/engineering/no-lie/SKILL.md) | Explicitly invoked audit of previous claims using directly inspected references, verdicts, and corrections. |
+| [grill-tech](skills/engineering/grill-tech/SKILL.md) | Propose a technical design and refine it with the user until they approve it. Run after grill-me (Matt Pocock's), once requirements are clear; optionally uses diagram-it. |
 
-The interaction skills `wtf`, `woym`, `wayd`, `prove-it`, `teach-me`, `challenge-me`, and `no-lie` require explicit user invocation (slash command or native skill selection). Topic or keyword matching alone must not activate them. This is an instruction-level convention; runtime enforcement depends on the agent.
+The interaction skills `wtf`, `woym`, `wayd`, `prove-it`, `teach-me`, `challenge-me`, `no-lie`, and `grill-tech` require explicit user invocation (slash command or native skill selection). Topic or keyword matching alone must not activate them. This is an instruction-level convention; runtime enforcement depends on the agent.
 
 ### Design Ops
 
 | Skill | Description |
 | --- | --- |
+| [diagram-it](skills/design-ops/diagram-it/SKILL.md) | Turn a design, flow, or structure into a Mermaid diagram. Use when the user asks for a diagram, or when another skill needs to show modules, flows, data models, or state visually. |
 | [extract-element](skills/design-ops/extract-element/SKILL.md) | Extract element bounds and text from images, then regenerate reusable visual assets with Codex imagegen. |
 | [html-explainer](skills/design-ops/html-explainer/SKILL.md) | Draft and review an explanation before creating a standalone HTML explainer with Pele-rendered diagrams. |
 
