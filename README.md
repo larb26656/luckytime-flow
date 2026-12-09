@@ -39,6 +39,7 @@ These workflows compose separately installed [Matt Pocock skills](https://github
 
 | Skill | Description |
 | --- | --- |
+| [coding-playbook](skills/engineering/coding-playbook/SKILL.md) | Apply framework-independent guidelines when writing, reviewing, or refactoring code and tests. |
 | [design-preview](skills/engineering/design-preview/SKILL.md) | Discuss and refine an implementation approach with diagrams, file structure, steps, and short code sketches. Discussion-only: confirmation does not trigger implementation. |
 | [refactor-advice](skills/engineering/refactor-advice/SKILL.md) | Compare practical refactoring options grounded in existing code, with tradeoffs, impact, a recommendation, and incremental verification steps; advice-only by default. |
 | [is-safe-to-remove](skills/engineering/is-safe-to-remove/SKILL.md) | Assess removal safety, dependencies, impact, risk, and confidence without changing or deleting anything; implementation is a separate task. |

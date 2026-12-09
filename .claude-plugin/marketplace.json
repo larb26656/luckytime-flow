@@ -20,6 +20,7 @@
       "description": "engineering skills from luckytime-flow.",
       "skills": [
         "./skills/engineering/challenge-me",
+        "./skills/engineering/coding-playbook",
         "./skills/engineering/design-preview",
         "./skills/engineering/grill-tech",
         "./skills/engineering/is-safe-to-remove",
