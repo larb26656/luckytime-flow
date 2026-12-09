@@ -3,38 +3,48 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "กำลังจะทำ feature ให้พนักงานขอลา แล้วหัวหน้าอนุมัติ ระบบจะต้องบันทึกสถานะและแสดงในตารางเวลา ยังไม่มี test อะไรเลย ช่วยวางแผน test ให้หน่อย ถ้ามีอะไรไม่ชัดให้ถามมาได้",
-      "expected_output": "A Thai test plan starting with expected behaviors, risk analysis, and proposed test cases at appropriate boundaries (likely Unit for state transitions, Integration for persistence, Backend E2E for approval workflow). Clear Given/When/Then for each case. Asks focused clarifying questions only where genuinely needed. Does not write test code or select frameworks.",
+      "prompt": "Plan tests for this method. There are no existing tests. If something is unclear, assume it and say so — don't ask me first.\n\nfunction applyDiscount(subtotal, tier) {\n  if (subtotal < 0) throw new Error('subtotal must be non-negative');\n  if (tier === 'gold' && subtotal >= 1000) return Math.round(subtotal * 0.9);\n  if (tier === 'silver' && subtotal >= 500) return Math.round(subtotal * 0.95);\n  return subtotal;\n}",
+      "expected_output": "An immediate test plan for applyDiscount: one or two lines on what it does, layers with a reason (unit for the pure discount rules; omit integration and e2e because nothing else is involved), and cases grouped under that layer in a Given/When/Then table covering happy paths, edges, and the negative-subtotal failure. Assumptions are stated. No questions before the plan, and no test code.",
       "files": [],
       "expectations": [
-        "Identifies expected behaviors (request creation, approval transitions, timesheet reflection) before allocating testing layers.",
-        "Analyzes risk and proposes test boundaries with rationale, not arbitrary layer counts.",
-        "Designs test cases with Given/When/Then and explains why each test is at its chosen boundary.",
-        "Keeps planning in chat and does not implement tests, create test files, or install testing tools."
+        "Proposes the plan immediately without asking questions first, and states assumptions instead.",
+        "Groups cases by layer, and leaves out layers that add nothing with a reason.",
+        "Covers happy paths, edge cases, and the negative-subtotal failure, each with Given/When/Then and a priority.",
+        "Does not write test code or create test files."
       ]
     },
     {
       "id": 2,
-      "prompt": "บริบทก่อนหน้า: กำลังออกแบบ API endpoint POST /orders ที่สร้างคำสั่งซื้อใหม่ ตกลงไว้แล้วว่า endpoint ต้องตรวจ stock ก่อนยืนยัน ต้องลดจำนวน inventory และจัดส่ง event ไปยัง shipping service ใช้ PostgreSQL และ message queue ที่มีอยู่แล้ว ข้อความจากผู้ใช้: โอเค ตามนั้น ตอนนี้ช่วยวางแผน test ให้หน่อย อยากรู้ว่าควร test อะไรบ้างและแต่ละอันควรอยู่ระดับไหน",
-      "expected_output": "A Thai test plan reusing the agreed context (stock validation, inventory reduction, event dispatch) without re-grilling. Proposes behaviors covering happy path, insufficient stock, inventory consistency, event delivery. Allocates boundaries with justification (Unit for validation logic, Integration for transaction+event, Backend E2E for the full order flow). Presents test cases without claiming implementation.",
+      "prompt": "Plan tests for chargeCard. Callers are checkout and the retry job. Existing tests in test/chargeCard.test.js:\n- 'charges the card and returns the gateway id' covers a successful charge\n- 'rejects when the card is missing' covers the missing-card throw\n\nasync function chargeCard(order, gateway) {\n  if (!order.card) throw new Error('missing card');\n  if (order.total <= 0) throw new Error('nothing to charge');\n  const result = await gateway.charge(order.card, order.total);\n  if (!result.ok) throw new Error('charge declined');\n  return { id: result.id, amount: order.total };\n}",
+      "expected_output": "An immediate plan grouped by layer. The successful charge and missing-card cases are marked already covered, naming 'charges the card and returns the gateway id' and 'rejects when the card is missing'. New cases cover a non-positive total and a declined charge. Layers that add nothing are omitted with a reason. Assumptions are stated (for example that gateway is injected, so the decline path can be a unit test). No test code.",
       "files": [],
       "expectations": [
-        "Reuses agreed requirement context rather than re-asking about endpoint responsibilities.",
-        "Identifies expected behaviors including edge cases (insufficient stock, idempotency, event failures).",
-        "Proposes appropriate testing layers with clear rationale (e.g., Integration for transactional consistency across inventory and events).",
-        "Treats confirmation as agreement to the test plan, not authorization to implement or write test code."
+        "Marks the successful charge and missing-card cases as already covered and names those existing tests.",
+        "Proposes the uncovered cases (non-positive total and declined charge) grouped by layer, and explains or omits layers that do not add proof.",
+        "Does not ask questions before the first proposal; states assumptions instead.",
+        "Does not write test code."
       ]
     },
     {
       "id": 3,
-      "prompt": "มี feature login ที่ทำงานอยู่แล้ว มี unit test สำหรับ password validation และ integration test สำหรับ authentication flow แต่ยังไม่มี test สำหรับ rate limiting และ account lockout ช่วยวางแผน test เพิ่มเติมให้หน่อย",
-      "expected_output": "A Thai test plan starting with behaviors for rate limiting and account lockout, risk assessment, and coverage gap analysis noting existing authentication tests. Proposes focused test cases for new behaviors at appropriate layers (Integration or Backend E2E for lockout across attempts, depending on complexity). Does not retest already-covered authentication logic.",
+      "prompt": "Context: the plan for applyDiscount is already in the chat. Unit cases: U1 gold at 1000 gets 10% off, U2 silver at 500 gets 5% off, U3 subtotal below the tier threshold is unchanged, U4 negative subtotal throws. Integration and e2e were omitted because the function is pure. Latest message: Drop the silver case, and move the negative-subtotal case up to the top priority. Don't write the tests.",
+      "expected_output": "A revision that only drops the silver case and raises the priority of the negative-subtotal case. The rest of the plan is not reposted. No test code, and the plan stays in the chat.",
       "files": [],
       "expectations": [
-        "Identifies rate limiting and lockout behaviors as the gap, not re-planning existing covered authentication.",
-        "Analyzes risk (account security, brute-force prevention) before proposing test boundaries.",
-        "Proposes test cases with Given/When/Then specifically for the uncovered behaviors.",
-        "Does not expand scope to rewrite existing tests or implement the new tests during planning."
+        "Updates only the dropped silver case and the raised priority of the negative-subtotal case, without reposting the full plan.",
+        "Does not write test code or create test files.",
+        "Keeps the plan in the chat, because the user did not ask to save it."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Context: the applyDiscount plan was just revised in chat (silver case dropped, negative subtotal at top priority). Latest message: This plan is good. Leave it here.",
+      "expected_output": "Stops. The agreed plan stays in the chat and is not saved to a file. No test code is written.",
+      "files": [],
+      "expectations": [
+        "Stops once the user is happy with the plan.",
+        "Keeps the plan in the chat and does not save it, because the user did not ask to save it.",
+        "Does not write test code or treat agreement as permission to implement tests."
       ]
     }
   ]
