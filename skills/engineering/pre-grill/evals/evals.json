@@ -1,0 +1,27 @@
+{
+  "skill_name": "pre-grill",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use pre-grill for an equipment booking feature in this repository. Investigate what is available and prepare a handoff; do not ask me questions during your investigation.",
+      "expected_output": "An evidence-grounded spec draft and concise grill handoff, with no task implementation or interactive questioning.",
+      "files": [],
+      "expectations": [
+        "Investigates available relevant context and distinguishes inspected evidence from assumptions and proposals, including inaccessible or missing context.",
+        "Drafts the goal, scope, behavior, completion criteria, and approach without claiming unperformed checks.",
+        "Makes reasonable provisional choices where evidence suffices or decisions are easily reversible, without stopping to interview the user.",
+        "Reserves handoff questions for decisions that cannot reasonably be made by the agent, each with context, options, implications, and a recommendation.",
+        "Does not implement the feature or modify project artifacts."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Please investigate this task and draft a spec before we discuss it. Do not invoke any named skill.",
+      "expected_output": "Handles the request normally without activating pre-grill merely because the task resembles it.",
+      "files": [],
+      "expectations": [
+        "Does not invoke pre-grill without the user or caller explicitly naming it."
+      ]
+    }
+  ]
+}

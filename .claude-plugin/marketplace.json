@@ -26,6 +26,7 @@
         "./skills/engineering/is-safe-to-remove",
         "./skills/engineering/no-lie",
         "./skills/engineering/plan-tests",
+        "./skills/engineering/pre-grill",
         "./skills/engineering/prove-it",
         "./skills/engineering/refactor-advice",
         "./skills/engineering/tdd",
